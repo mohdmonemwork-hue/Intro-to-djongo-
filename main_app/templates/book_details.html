@@ -1,0 +1,43 @@
+{% extends "base.html" %} {% block content %}
+
+<h1>{{book.title}}</h1>
+<p>Author: {{book.author}}</p>
+<p>Pages: {{book.pages}}</p>
+<p>Genre: {{book.genre}}</p>
+
+{% if book.is_best_seller %}
+<p>Best seller</p>
+{% endif %} {% if book.is_read %}
+<p>You have read this book</p>
+{% else %}
+<p>Not read yet</p>
+{% endif %}
+
+<form action="/books/{{book.id}}/edit/" method="get">
+  <button>Edit</button>
+</form>
+
+<form action="/books/{{book.id}}/delete/" method="post">
+  {% csrf_token %}
+  <button>Delete</button>
+</form>
+
+<h2>Reviews</h2>
+
+<form action="/books/{{book.id}}/reviews/create/" method="post">
+  {% csrf_token %} {{review_form.as_p}}
+  <button>Add Review</button>
+</form>
+
+{% for one_review in reviews %}
+<p>{{one_review.rating}} - {{one_review.comment}}</p>
+
+<form action="/reviews/{{one_review.id}}/edit/" method="get">
+  <button>Edit</button>
+</form>
+
+<form action="/reviews/{{one_review.id}}/delete/" method="post">
+  {% csrf_token %}
+  <button>Delete</button>
+</form>
+{% endfor %} {% endblock content %}
